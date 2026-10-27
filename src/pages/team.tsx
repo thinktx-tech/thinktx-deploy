@@ -107,27 +107,6 @@ const team: TeamMember[] = [
         ],
     },
     {
-        name: "Surendren Supamaniam",
-        title: "Associate Director",
-        image: "/Surendren.png",
-        linkedin: "https://www.linkedin.com/in/surendren-supamaniam-29b2a7199/",
-        bio: [
-            "Surendren Supamaniam is a highly experienced tax professional with a strong background in corporate taxation. He has worked across various industries, providing expert guidance on tax compliance and helping businesses implement effective tax strategies to achieve optimal efficiency.",
-            "Beyond his technical expertise, Surendren is skilled in developing and maintaining compliance frameworks, ensuring that businesses adhere to relevant tax laws and regulations. He is also dedicated to knowledge sharing, designing training programs and conducting regular tax workshops for finance teams.",
-            "In addition to his tax advisory work, Surendren has extensive experience managing both internal and external audits. He also leads specialized assignments in areas such as e-Invoicing and forensic accounting, supporting businesses in navigating complex financial and regulatory challenges.",
-        ],
-        specialties: [
-            "Corporate Tax",
-            "Withholding Tax",
-            "Sales & Services Tax",
-            "Indirect Tax",
-            "Transfer Pricing",
-        ],
-        background: [
-            "Advance Diploma in Accounting (ACCA)",
-        ],
-    },
-    {
         name: "Deviyah Jakanathan",
         title: "Tax Associate",
         image: "/Deviyah.jpg",
