@@ -13,15 +13,38 @@ import Footer from "@/components/Footer";
    Team data
    ──────────────────────────────────────────────────────────── */
 
+interface Award {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+}
+
 interface TeamMember {
     name: string;
     title: string;
     image: string;
-    linkedin: string;
+    /** Leave out when the member has no LinkedIn profile to link; the button is hidden. */
+    linkedin?: string;
+    award?: Award;
     bio: string[];
     specialties: string[];
     background: string[];
 }
+
+const ITR_TRUSTED_TALENT: Award = {
+    src: "/itr-2027-trusted-talent.png",
+    alt: "ITR World Tax 2027 – Trusted Talent",
+    width: 433,
+    height: 332,
+};
+
+const ITR_RISING_STAR: Award = {
+    src: "/itr-2027-rising-star.png",
+    alt: "ITR World Tax 2027 – Rising Star",
+    width: 435,
+    height: 333,
+};
 
 const team: TeamMember[] = [
     {
@@ -29,6 +52,7 @@ const team: TeamMember[] = [
         title: "Senior Advisor",
         image: "/Thomas.jpg",
         linkedin: "https://www.linkedin.com/in/thomas-teoh-477b711a6/",
+        award: ITR_TRUSTED_TALENT,
         bio: [
             "With over 20 years of experience in corporate and international taxation, Thomas Teoh is a highly respected tax professional known for his deep expertise and strategic approach. He has successfully guided businesses through complex tax landscapes, helping them navigate challenges, optimize tax efficiencies, and achieve long-term financial success.",
             "Beyond his technical expertise, Thomas is recognized for his approachable demeanor, practical insights, and hands-on approach. He is committed to simplifying complex tax matters, providing clear, strategic guidance, and delivering tailored solutions that align with his clients’ business objectives.",
@@ -55,10 +79,12 @@ const team: TeamMember[] = [
         title: "Executive Director, Tax",
         image: "/Pugal.jpg",
         linkedin: "https://www.linkedin.com/in/pugaleshwaran-rajakumaran-6a1b55155/",
+        award: ITR_RISING_STAR,
         bio: [
             "With extensive experience in tax audits, investigations, and dispute resolution, Pugaleshwaran Raja Kumaran is a highly regarded tax professional known for his strategic insights and results-driven approach. He has built a strong reputation for successfully navigating complex tax disputes and providing clients with effective, tailored solutions that minimize risk and maximize compliance.",
             "His expertise extends to advising high-net-worth individuals, multinational corporations, and businesses across various industries, ensuring that they remain fully compliant with Malaysia’s evolving tax landscape while optimizing their tax positions.",
-            "Beyond his client work, Pugaleshwaran is a recognized thought leader in the tax industry. He frequently writes, speaks, and conducts seminars on Malaysia’s tax policies, regulatory updates, and best practices, helping businesses and individuals stay informed about emerging tax developments. His contributions as an Industrial Advisor for various organizations further highlight his influence and commitment to shaping Malaysia’s tax landscape.",
+            "Beyond his client work, Pugaleshwaran is a recognized thought leader in the tax industry. He frequently writes, speaks, and conducts seminars on Malaysia’s tax policies, regulatory updates, and best practices, helping businesses and individuals stay informed about emerging tax developments. He also reviewed the Sales & Service Tax (SST) content for Wolters Kluwer (CCH), a leading publishing house globally. His contributions as an Industrial Advisor for various organizations further highlight his influence and commitment to shaping Malaysia’s tax landscape.",
+            "Pugaleshwaran was conferred the Pingat Jasa Kebaktian (P.J.K.) by the Yang di-Pertua Negeri of Melaka in recognition of his dedicated service and significant contributions to the tax industry, society and the wider community.",
         ],
         specialties: [
             "Tax Controversy",
@@ -81,6 +107,7 @@ const team: TeamMember[] = [
         title: "Tax Director",
         image: "/Steffi.jpg",
         linkedin: "https://www.linkedin.com/in/steffi-manisha-arokiam-507291158/",
+        award: ITR_TRUSTED_TALENT,
         bio: [
             "Steffi Manisha Arokiam is a highly skilled tax professional with a strong academic foundation, holding dual degrees in Accountancy. With extensive experience in tax audits, investigations, and dispute resolution, she has successfully guided clients through complex tax matters, ensuring compliance while optimizing tax efficiencies.",
             "Her attention to detail, analytical mindset, and deep technical expertise allow her to provide comprehensive insights that help clients mitigate risks, resolve disputes, and maintain compliance with Malaysia’s evolving tax landscape.",
@@ -108,12 +135,13 @@ const team: TeamMember[] = [
     },
     {
         name: "Deviyah Jakanathan",
-        title: "Tax Associate",
+        title: "Senior Tax Associate",
         image: "/Deviyah.jpg",
         linkedin: "https://www.linkedin.com/in/deviyah-jakanathan-42234527a/",
         bio: [
-            "With a strong foundation in audit and company secretarial practices, a dedicated tax professional with extensive hands-on experience in managing a full spectrum of tax compliance and reporting matters. Known for precision, reliability and a proactive approach, ensures clients meet their tax obligations efficiently and in full compliance with regulatory requirements. Experienced in preparing audited financial statements for both dormant and active companies.",
-            "Having handled tax issues on a full-time basis, highly skilled in processing tax payments and returns, computing taxes, and preparing comprehensive tax computations and returns for companies, partnerships, and individuals. Also experienced in preparing estimated tax payables and managing revisions of tax estimates to ensure timely and accurate submissions to the Inland Revenue Board (IRB).",
+            "Deviyah Jakanathan is a dedicated tax professional with a strong foundation in audit and corporate secretarial practices, complemented by extensive hands-on experience in managing a comprehensive range of tax compliance and reporting matters. Her multidisciplinary background, including experience in preparing audited financial statements for both dormant and active companies, provides her with a well-rounded understanding of corporate financial and taxation requirements.",
+            "Her expertise encompasses the preparation of tax computations and income tax returns for companies, partnerships, and individuals, as well as the management of tax payments, estimated tax liabilities, and revisions of tax estimates. Her sound understanding of Malaysian tax compliance requirements enables her to assist clients in fulfilling their statutory obligations and ensuring accurate and timely submissions to the Inland Revenue Board of Malaysia (IRBM).",
+            "Beyond her technical expertise, Deviyah is known for her meticulous attention to detail, reliability, and proactive approach to client service. She is committed to delivering practical and tailored tax compliance solutions, helping clients mitigate potential tax risks and navigate Malaysia’s evolving tax landscape with confidence and efficiency.",
         ],
         specialties: [
             "Tax Compliance and Computation",
@@ -124,7 +152,28 @@ const team: TeamMember[] = [
             "Preparation of Audited Financial Statements (Dormant and Active Companies)",
         ],
         background: [
-            "Advance Diploma in Accounting (ACCA)",
+            "Bachelor’s Degree in Accounting",
+        ],
+    },
+    {
+        name: "Siti Aishah",
+        title: "Corporate Secretarial Associate",
+        image: "/SitiAishah.jpg",
+        bio: [
+            "Siti Aishah is a corporate secretarial professional with extensive experience in corporate governance, regulatory compliance, and corporate advisory services. Her professional exposure across Malaysia, Singapore, Hong Kong, and Australia provides her with valuable cross-border expertise in navigating diverse corporate and regulatory environments.",
+            "Her expertise encompasses managing corporate secretarial matters for both public-listed and private limited companies in Malaysia and Singapore, including statutory filings, corporate governance requirements, and compliance with Bursa Malaysia’s regulatory requirements. Her familiarity with various regulatory frameworks, including Companies Commission of Malaysia (SSM), Accounting and Corporate Regulatory Authority (ACRA), the Hong Kong Companies Registry, and Australian Securities & Investments Commission (ASIC), enables her to provide comprehensive support in addressing complex corporate compliance matters.",
+            "Beyond her technical expertise, Aishah is committed to delivering practical, client-focused and tailored corporate secretarial solutions. She strives to assist businesses in fulfilling their statutory obligations, strengthening corporate governance practices, and navigating the evolving regulatory landscape with confidence and efficiency.",
+        ],
+        specialties: [
+            "Experienced in handling corporate secretarial matters across multiple jurisdictions, including Malaysia, Hong Kong, Singapore and Australia",
+            "Corporate Governance & Compliance",
+            "Bursa Malaysia Regulatory Filings & Announcements",
+            "Regulatory Compliance (Companies Act 2016 & SSM)",
+            "Board & Shareholder Management",
+            "Company Incorporation & Restructuring",
+        ],
+        background: [
+            "Bachelor’s Degree in Corporate Administration",
         ],
     },
 ];
@@ -188,7 +237,7 @@ function TeamModal({ member, onClose }: { member: TeamMember; onClose: () => voi
                 style={{ scrollbarWidth: "none", msOverflowStyle: "none" } as React.CSSProperties}
             >
                 {/* Sticky header */}
-                <div className="sticky top-0 z-10 bg-background/90 backdrop-blur-lg rounded-t-3xl border-b border-foreground/[0.06]">
+                <div className="sticky top-0 z-10 bg-background rounded-t-3xl border-b border-foreground/[0.06]">
                     <div className="flex items-center gap-4 p-6 md:p-8 pb-5 md:pb-6">
                         <div className="flex-1 min-w-0">
                             <h3 className="text-xl md:text-2xl font-bold tracking-tight truncate">{member.name}</h3>
@@ -206,24 +255,35 @@ function TeamModal({ member, onClose }: { member: TeamMember; onClose: () => voi
 
                 {/* Body */}
                 <div className="p-6 md:p-8 pt-5 md:pt-6">
-                    {/* Photo + LinkedIn */}
-                    <div className="flex flex-col items-center mb-6">
+                    {/* Photo + LinkedIn (+ award badge, top-right on sm and up) */}
+                    <div className="relative flex flex-col items-center mb-6">
                         <div
                             className="relative w-full max-w-[280px] aspect-[3/4] rounded-2xl overflow-hidden mb-4"
                             style={{ boxShadow: "var(--neu-raised)" }}
                         >
                             <Image src={member.image} alt={member.name} fill className="object-cover object-top" />
                         </div>
-                        <Link
-                            href={member.linkedin}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background text-foreground/50 hover:text-[#0A66C2] transition-all duration-200 text-sm font-medium"
-                            style={{ boxShadow: "var(--neu-raised-sm)" }}
-                        >
-                            <Linkedin className="w-4 h-4" />
-                            LinkedIn Profile
-                        </Link>
+                        {member.linkedin && (
+                            <Link
+                                href={member.linkedin}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-background text-foreground/50 hover:text-[#0A66C2] transition-all duration-200 text-sm font-medium"
+                                style={{ boxShadow: "var(--neu-raised-sm)" }}
+                            >
+                                <Linkedin className="w-4 h-4" />
+                                LinkedIn Profile
+                            </Link>
+                        )}
+                        {member.award && (
+                            <Image
+                                src={member.award.src}
+                                alt={member.award.alt}
+                                width={member.award.width}
+                                height={member.award.height}
+                                className="mt-5 w-28 h-auto sm:mt-0 sm:absolute sm:top-0 sm:right-0 md:w-32"
+                            />
+                        )}
                     </div>
 
                     {/* Bio */}

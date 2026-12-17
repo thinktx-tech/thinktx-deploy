@@ -8,25 +8,31 @@ import PageHero from "@/components/PageHero";
 import Footer from "@/components/Footer";
 
 /* ────────────────────────────────────────────────────────────
-   Location coordinates for Wisma Pantai, Bangsar Trade Centre
+   Location coordinates for Tower A (Wisma Atlas), Bangsar Trade Centre
+   (OpenStreetMap: "Tower A (Menara Atlas)")
    ──────────────────────────────────────────────────────────── */
 
-const LAT = 3.1285;
-const LNG = 101.6725;
-const ADDRESS_ENCODED = encodeURIComponent(
-    "Suite B-16-3, Level 16, Tower B, Wisma Pantai, Bangsar Trade Centre, No. 5, Jalan 4/83A, Off Jalan Pantai Baharu, 59200 Kuala Lumpur"
-);
+const LAT = 3.1152;
+const LNG = 101.66916;
+/* ThinkTx's own Google Business listing ("ThinkTx Consultants Sdn Bhd"), so the button and the map
+   open the firm's page (reviews, hours, phone) rather than just the building.
+   Its pin is the one set in the client's Business Profile. */
+const GOOGLE_PLACE_ID = "ChIJF37GwRVLzDER_Nn5uwtg11k";
+const GOOGLE_QUERY = encodeURIComponent("ThinkTx Consultants Sdn Bhd");
+const GOOGLE_EMBED_QUERY = encodeURIComponent("ThinkTx Consultants Sdn Bhd, Wisma Atlas, Bangsar Trade Centre, 59200 Kuala Lumpur");
+/* Apple Maps: a pin named "ThinkTx Consultants" on Tower A. */
+const APPLE_LABEL = encodeURIComponent("ThinkTx Consultants");
 
 const mapLinks = [
     {
         label: "Google Maps",
-        href: `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`,
+        href: `https://www.google.com/maps/search/?api=1&query=${GOOGLE_QUERY}&query_place_id=${GOOGLE_PLACE_ID}`,
         logo: "/gmaps.png",
         imageClass: "w-8 h-8 object-contain",
     },
     {
         label: "Apple Maps",
-        href: `https://maps.apple.com/?q=${ADDRESS_ENCODED}&ll=${LAT},${LNG}`,
+        href: `https://maps.apple.com/?q=${APPLE_LABEL}&ll=${LAT},${LNG}`,
         logo: "/amaps.png",
         imageClass: "w-8 h-8 object-contain",
     },
@@ -176,8 +182,8 @@ export default function ContactPage() {
                                         <MapPin className="w-4 h-4 text-accent/70" />
                                     </span>
                                     <p className="text-sm font-semibold text-foreground/60 leading-relaxed">
-                                        Suite B-16-3, Level 16, Tower B<br />
-                                        Wisma Pantai, Bangsar Trade Centre<br />
+                                        Suite A-13-1, Level 13, Tower A<br />
+                                        Wisma Atlas, Bangsar Trade Centre<br />
                                         No. 5, Jalan 4/83A, Off Jalan Pantai Baharu<br />
                                         59200 Kuala Lumpur, W.P. Kuala Lumpur
                                     </p>
@@ -191,7 +197,7 @@ export default function ContactPage() {
                             >
                                 <iframe
                                     title="ThinkTx Office Location"
-                                    src={`https://maps.google.com/maps?q=${LAT},${LNG}&z=16&output=embed`}
+                                    src={`https://maps.google.com/maps?q=${GOOGLE_EMBED_QUERY}&z=16&output=embed`}
                                     width="100%"
                                     height="260"
                                     style={{ border: 0, display: "block" }}

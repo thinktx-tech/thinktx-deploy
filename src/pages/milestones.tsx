@@ -14,8 +14,19 @@ interface Award {
     title: string;
     category: string;
     year: string;
+    /** Optional lead-in paragraph shown before the highlights list. */
+    intro?: string;
+    /** Optional bullet list shown between the intro and the description. */
+    highlights?: string[];
     description: string;
     image: string;
+    /** Alt text for the image; defaults to the award title. */
+    imageAlt?: string;
+    /**
+     * "contain" for transparent badges/logos that must not be cropped. "tile" for a square
+     * badge with its own background, shown as a rounded tile. Defaults to "cover".
+     */
+    imageFit?: "cover" | "contain" | "tile";
 }
 
 interface EngagementEvent {
@@ -34,6 +45,24 @@ interface MediaEngagement {
 }
 
 const awards: Award[] = [
+    {
+        title: "Recommended Firm",
+        category: "Ranked by ITR World Tax",
+        year: "2027",
+        intro:
+            "Our firm is proud to be recognized in the ITR World Tax rankings across all four tax practice areas:",
+        highlights: [
+            "General Corporate Tax",
+            "Transfer Pricing",
+            "Tax Controversy",
+            "Indirect Tax",
+        ],
+        description:
+            "This recognition marks an important milestone for our firm and reflects our participation in ITR World Tax's international research and recognition process. It demonstrates our continued commitment to developing our tax advisory capabilities, delivering professional services and supporting clients in navigating an increasingly complex tax environment. We remain dedicated to strengthening our expertise, maintaining high professional standards and delivering value-driven solutions to our clients.",
+        image: "/itr-2027-recommended-firm-purple.jpg",
+        imageAlt: "ITR World Tax 2027 – Recommended Firm",
+        imageFit: "tile",
+    },
     {
         title: "Malaysia Top Achievers",
         category: "Leadership Excellence in Tax Advisory Services",
@@ -198,20 +227,58 @@ export default function AccoladesPage() {
                                         <p className="text-[11px] font-semibold text-foreground/40 uppercase tracking-[0.2em] mb-6">
                                             {award.year}
                                         </p>
+                                        {award.intro && (
+                                            <p className="text-sm md:text-[15px] text-foreground/55 leading-relaxed max-w-2xl mb-4">
+                                                {award.intro}
+                                            </p>
+                                        )}
+                                        {award.highlights && award.highlights.length > 0 && (
+                                            <ul className="flex flex-col gap-2 mb-5 max-w-2xl">
+                                                {award.highlights.map((item) => (
+                                                    <li key={item} className="flex items-center gap-3 text-sm md:text-[15px] font-semibold text-foreground/75">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
+                                                        {item}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
                                         <p className="text-sm md:text-[15px] text-foreground/55 leading-relaxed max-w-2xl">
                                             {award.description}
                                         </p>
                                     </div>
 
                                     {/* Image side */}
-                                    <div className="relative w-full aspect-[3/4] md:aspect-auto md:min-h-full">
-                                        <Image
-                                            src={award.image}
-                                            alt={award.title}
-                                            fill
-                                            className="object-cover object-top"
-                                        />
-                                    </div>
+                                    {award.imageFit === "tile" ? (
+                                        <div className="flex items-center justify-center px-8 pb-10 md:py-10 md:pl-0 md:pr-10">
+                                            <div className="relative w-full max-w-[300px] aspect-square overflow-hidden rounded-2xl shadow-xl shadow-[#3a0a55]/25">
+                                                <Image
+                                                    src={award.image}
+                                                    alt={award.imageAlt ?? award.title}
+                                                    fill
+                                                    sizes="(min-width: 768px) 280px, 300px"
+                                                    className="object-cover"
+                                                />
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <div
+                                            className={`relative w-full md:aspect-auto md:min-h-full ${
+                                                award.imageFit === "contain" ? "aspect-[4/3] bg-white" : "aspect-[3/4]"
+                                            }`}
+                                        >
+                                            <Image
+                                                src={award.image}
+                                                alt={award.imageAlt ?? award.title}
+                                                fill
+                                                sizes="(min-width: 768px) 320px, 100vw"
+                                                className={
+                                                    award.imageFit === "contain"
+                                                        ? "object-contain p-6 md:p-8"
+                                                        : "object-cover object-top"
+                                                }
+                                            />
+                                        </div>
+                                    )}
                                 </div>
                             </motion.div>
                         ))}

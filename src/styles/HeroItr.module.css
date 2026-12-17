@@ -1,0 +1,131 @@
+/*
+  Home hero, slide 1 (ITR World Tax 2027), landscape screens.
+
+  The background is the client's banner with its baked-in text removed
+  (public/hero-itr-clean.jpg, 2172x724), so it can fill any screen shape and be
+  cropped freely. The logo and the award sit on top as separate, sharp images.
+
+  Geometry, in banner pixels: the towers' centre line is x=1066 (49.08% of the
+  width). At the height where the text sits they span about +/-170 px. When the
+  image fills the height, 1 banner px = 100cqh / 724, so that is ~23.5cqh; side
+  by side we keep 26cqh clear on each side of the centre line (towers plus a gap).
+*/
+
+.stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.bg {
+  object-fit: cover;
+  /* 4:3, 5:4 and other boxy screens: the towers move right (their centre line
+     lands at 100cqw - 32cqh; the image is 300cqh wide, so the centre line sits
+     147.24cqh from its left edge) and the logo and award stack on the left. */
+  object-position: calc(100cqw - 179.24cqh) 50%;
+}
+
+/* Darkens the side(s) the text sits on, like the shading in the original artwork. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(7 10 28 / 0.62) 0%,
+    rgb(7 10 28 / 0.38) 38%,
+    rgb(7 10 28 / 0) 62%
+  );
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 62cqh; /* stops 30cqh short of the towers' centre line */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7cqh;
+  padding: 6cqh 4cqw 8cqh;
+}
+
+.slot {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.logo,
+.award {
+  height: auto;
+  filter: drop-shadow(0 2px 22px rgb(3 5 20 / 0.55));
+}
+
+.logo {
+  width: min(88%, 600px);
+}
+
+.award {
+  width: min(82%, 560px);
+}
+
+/* 3:2 and wider (laptops, desktops, ultrawides): the original composition,
+   logo | towers | award, with the towers centred. */
+@container (min-aspect-ratio: 3/2) {
+  .bg {
+    object-position: 49% 40%;
+  }
+
+  .shade {
+    background: linear-gradient(
+      90deg,
+      rgb(7 10 28 / 0.55) 0%,
+      rgb(7 10 28 / 0.22) 26%,
+      rgb(7 10 28 / 0) 38%,
+      rgb(7 10 28 / 0) 62%,
+      rgb(7 10 28 / 0.22) 74%,
+      rgb(7 10 28 / 0.5) 100%
+    );
+  }
+
+  .overlay {
+    right: 0;
+    display: block;
+    padding: 0;
+  }
+
+  /* Each slot fills the space between a screen edge and the towers, less a
+     margin on the screen-edge side. Past 3:1 the image fills the width
+     instead, and the towers' half-width becomes ~9cqw. */
+  .slot {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: auto;
+    align-items: center;
+    padding-bottom: 6cqh; /* optical centre a little above the middle, as in the artwork */
+  }
+
+  .slot:first-child {
+    left: 0;
+    right: calc(51cqw + max(26cqh, 9cqw));
+    padding-left: 3.5cqw;
+  }
+
+  .slot:last-child {
+    left: calc(49cqw + max(26cqh, 9cqw));
+    right: 0;
+    padding-right: 3.5cqw;
+  }
+
+  .logo {
+    width: min(88%, 640px, 72cqh);
+  }
+
+  .award {
+    width: min(88%, 620px, 70cqh);
+  }
+}

@@ -13,6 +13,8 @@ const navLinks = [
     { label: "Contact Us", href: "/contact" },
 ];
 
+export const PRIVACY_NOTICE_PDF = "/ThinkTx-Privacy-Notice.pdf";
+
 
 
 const socials = [
@@ -94,8 +96,8 @@ export default function Footer({ hideCtaButton, hideContact }: { hideCtaButton?:
                             Contact & Location
                         </h4>
                         <p className="text-base text-foreground/55 leading-relaxed mb-6">
-                            Suite B-16-3, Level 16, Tower B<br />
-                            Wisma Pantai, Bangsar Trade Centre<br />
+                            Suite A-13-1, Level 13, Tower A<br />
+                            Wisma Atlas, Bangsar Trade Centre<br />
                             No. 5, Jalan 4/83A, Off Jalan Pantai Baharu<br />
                             59200 Kuala Lumpur
                         </p>

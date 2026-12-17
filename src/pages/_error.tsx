@@ -26,7 +26,7 @@ export default function ErrorPage({ statusCode }: ErrorProps) {
         <div className="min-h-screen flex flex-col bg-background font-sans selection:bg-accent/20">
             <Navbar />
             
-            <main className="flex-1 flex flex-col items-center justify-center relative px-6 z-10">
+            <main className="flex-1 min-h-[100svh] flex flex-col items-center justify-center relative px-6 pt-16 pb-32 z-10">
                 {/* Background glow */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent/[0.03] blur-[100px] pointer-events-none -z-10" />
 

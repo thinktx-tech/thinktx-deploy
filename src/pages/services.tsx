@@ -12,7 +12,7 @@ import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import PageHero from "@/components/PageHero";
-import Footer from "@/components/Footer";
+import Footer, { PRIVACY_NOTICE_PDF } from "@/components/Footer";
 
 /* ────────────────────────────────────────────────────────────
    Types
@@ -664,6 +664,25 @@ export default function ServicesPage() {
                         {/* Divider after each category except last */}
                         {catIdx < categories.length - 1 && (
                             <div className="mt-28 h-px bg-background" style={{ boxShadow: "var(--neu-inset-sm)" }} />
+                        )}
+
+                        {/* Privacy Notice: plain text, as the client asked; underline only on hover/focus */}
+                        {catIdx === categories.length - 1 && (
+                            <>
+                                {/* Thin line between the last service section and the privacy notice, same style as the dividers above */}
+                                <div className="mt-14 sm:mt-16 h-px bg-background" style={{ boxShadow: "var(--neu-inset-sm)" }} />
+                                <p className="mt-8 sm:mt-10 text-sm sm:text-base">
+                                    <a
+                                        href={PRIVACY_NOTICE_PDF}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="underline-offset-4 decoration-foreground/30 hover:underline focus-visible:underline"
+                                    >
+                                        Please click here to view the privacy notice.
+                                        <span className="sr-only"> (PDF, opens in a new tab)</span>
+                                    </a>
+                                </p>
+                            </>
                         )}
                     </div>
                 </section>
